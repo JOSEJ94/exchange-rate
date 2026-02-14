@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conversor de divisas en tiempo real con tasas de cambio actualizadas">
+    <title>Live Exchange - Conversor de Divisas</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Top accent bar -->
+            <div class="accent-bar"></div>
+
+            <!-- Header -->
+            <header class="header">
+                <div class="title-section">
+                    <span class="status-indicator"></span>
+                    <h1 class="title" data-i18n="title">Live Exchange</h1>
+                </div>
+                <div class="header-right">
+                    <div class="last-update">
+                        <svg class="update-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 14.5C4.41 14.5 1.5 11.59 1.5 8C1.5 4.41 4.41 1.5 8 1.5C11.59 1.5 14.5 4.41 14.5 8C14.5 11.59 11.59 14.5 8 14.5Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 4.5V8L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="update-text" data-i18n="lastUpdate">Last updated:</span>
+                        <span id="lastUpdateTime">--</span>
+                    </div>
+                    <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
+                        <span class="lang-current">ES</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main content -->
+            <main class="main">
+                <!-- Loading overlay -->
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="spinner"></div>
+                    <p class="loading-text" data-i18n="loading">Cargando tasas de cambio...</p>
+                </div>
+
+                <!-- You Send Section -->
+                <section class="exchange-section">
+                    <label class="section-label" data-i18n="youSend">YOU SEND</label>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            class="amount-input" 
+                            id="amountFrom" 
+                            value="5000"
+                            inputmode="decimal"
+                            aria-label="Cantidad a enviar"
+                        >
+                        <div class="currency-selector">
+                            <select class="currency-select" id="currencyFrom" aria-label="Moneda de origen">
+                                <option value="USD" selected>USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                                <option value="JPY">JPY</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                                <option value="CHF">CHF</option>
+                                <option value="CNY">CNY</option>
+                                <option value="MXN">MXN</option>
+                            </select>
+                            <img class="currency-flag" id="flagFrom" src="assets/img/flags/USD.png" alt="USD flag">
+                            <span class="currency-code" id="codeFrom">USD</span>
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Swap Button -->
+                <button class="swap-btn" id="swapBtn" aria-label="Intercambiar monedas">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M6 14L6 4M6 4L3 7M6 4L9 7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 6L14 16M14 16L17 13M14 16L11 13" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <!-- They Receive Section -->
+                <section class="exchange-section">
+                    <label class="section-label" data-i18n="theyReceive">THEY RECEIVE</label>
+                    <div class="input-group">
+                        <div class="amount-display" id="amountTo">4,615.25</div>
+                        <div class="currency-selector">
+                            <select class="currency-select" id="currencyTo" aria-label="Moneda de destino">
+                                <option value="EUR" selected>EUR</option>
+                                <option value="USD">USD</option>
+                                <option value="GBP">GBP</option>
+                                <option value="JPY">JPY</option>
+                                <option value="CAD">CAD</option>
+                                <option value="AUD">AUD</option>
+                                <option value="CHF">CHF</option>
+                                <option value="CNY">CNY</option>
+                                <option value="MXN">MXN</option>
+                            </select>
+                            <img class="currency-flag" id="flagTo" src="assets/img/flags/EUR.png" alt="EUR flag">
+                            <span class="currency-code" id="codeTo">EUR</span>
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="rate-display" id="rateDisplay">Rate: 1 USD = 0.92305 EUR</div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p class="footer-text">
+                    <span data-i18n="autoConversion">Automatic conversion enabled</span> • 
+                    <span data-i18n="liveMarket">Live market prices</span>
+                </p>
+                <p class="status-message" id="statusMessage"></p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
