@@ -169,7 +169,8 @@ const api = {
             'AUD': 1.5432,
             'CHF': 0.8891,
             'CNY': 7.2456,
-            'MXN': 17.1234
+            'MXN': 17.1234,
+            'CRC': 510.50
         };
 
         this.rates = hardcodedRates;

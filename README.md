@@ -6,7 +6,7 @@
 
 **Conversor de divisas en tiempo real con soporte multiidioma y diseño moderno**
 
-[🌐 Demo en Vivo](https://josej94.github.io/exchange-rate/) | [📖 Documentación](#características) | [🚀 Despliegue](DEPLOY.md)
+[🌐 Demo en Vivo](https://josej94.github.io/exchange-rate/) | [📖 Documentación](#características)
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Deployed-success?logo=github)](https://josej94.github.io/exchange-rate/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
@@ -20,7 +20,7 @@
 ## ✨ Características
 
 - 🔄 **Conversión en tiempo real** - Los resultados se actualizan automáticamente mientras escribes
-- 🌍 **9 monedas soportadas** - USD, EUR, GBP, JPY, CAD, AUD, CHF, CNY, MXN
+- 🌍 **10 monedas soportadas** - USD, EUR, GBP, JPY, CAD, AUD, CHF, CNY, MXN, CRC
 - 🌐 **Interfaz bilingüe** - Español e Inglés con cambio instantáneo
 - 📱 **Diseño responsive** - Se adapta perfectamente a cualquier dispositivo
 - 🎨 **UI moderna** - Gradientes, glassmorphism y animaciones suaves
